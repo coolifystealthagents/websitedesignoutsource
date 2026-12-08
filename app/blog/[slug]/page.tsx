@@ -1,9 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Header, Footer } from '../../components';
 import { blogPosts } from '../../data';
-import { AccessibleHandoffArticle } from './rich-article';
-import { RedesignMigrationArticle } from './redesign-migration-article';
-import { MobileQaArticle } from './mobile-qa-article';
 import { contentBlogPosts } from '../../content-library';
 import { EditorialArticle, cleanVisibleText } from '../../editorial-system';
 const baseUrl = 'https://websitedesignoutsource.com';
@@ -23,8 +20,5 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const contentPost = contentBlogPosts.find((item) => item.slug === slug);
   if (contentPost) return <><Header/><EditorialArticle post={contentPost} kind="Blog" canonical={`${baseUrl}/blog/${contentPost.slug}`}/><Footer hidePricing/></>;
   if (!blogPosts.some((item) => item.slug === slug)) notFound();
-  if (slug === 'philippines-website-design-outsourcing-mobile-qa-signoff-sheet') return <MobileQaArticle />;
-  if (slug === 'philippines-website-redesign-outsourcing-migration-checklist') return <RedesignMigrationArticle />;
-  if (slug === 'philippines-website-design-outsourcing-accessible-handoff') return <AccessibleHandoffArticle />;
   notFound();
 }

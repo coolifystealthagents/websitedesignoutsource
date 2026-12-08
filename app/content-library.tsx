@@ -5,6 +5,7 @@ export type ContentPost = { slug: string; title: string; excerpt: string; publis
 
 function readPosts(kind: 'blog' | 'research'): ContentPost[] {
   const directory = path.join(process.cwd(), 'content', kind);
+  if (!fs.existsSync(directory)) return [];
   return fs.readdirSync(directory).filter((file) => /\.(md|mdx)$/.test(file)).sort().map((file) => {
     const body = fs.readFileSync(path.join(directory, file), 'utf8');
     const frontmatter = body.match(/^---\n([\s\S]*?)\n---\n?/);

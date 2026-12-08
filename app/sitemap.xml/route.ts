@@ -7,7 +7,7 @@ const base = 'https://websitedesignoutsource.com';
 const aug19Paths = Object.entries(aug19Meta).map(([slug, value]) => `/${(value as { family: string }).family}/${slug}`);
 
 export async function GET() {
-  const pages = ['', '/services', '/blog', '/blog/top-25-web-design-outsourcing-companies', '/research', '/contact-us', '/privacy', '/terms', '/cancellation-policy'];
+  const pages = ['', '/services', '/blog', '/research', '/contact-us', '/privacy', '/terms', '/cancellation-policy'];
   const allBlogPosts = [...contentBlogPosts, ...blogPosts.filter((post) => !contentBlogPosts.some((candidate) => candidate.slug === post.slug))];
   const blogPages = Array.from({ length: Math.max(1, Math.ceil(allBlogPosts.length / 20)) }, (_, index) => index + 1)
     .filter((page) => page > 1)

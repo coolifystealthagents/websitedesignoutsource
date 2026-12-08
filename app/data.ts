@@ -36,25 +36,7 @@ export const services = [
     "desc": "Check layouts, links, forms, metadata, and source files before the project returns to your team."
   }
 ] as const;
-export const blogPosts = [
-  {
-    "slug": "philippines-website-design-outsourcing-mobile-qa-signoff-sheet",
-    "title": "Philippines Website Design Outsourcing: A Mobile QA Signoff Sheet",
-    "excerpt": "A task-based signoff sheet for checking phone layouts, forms, accessibility, search details, and owner approval with a Philippines-based website team.",
-    "minutes": 13
-  },
-  {
-    "slug": "philippines-website-redesign-outsourcing-migration-checklist",
-    "title": "Philippines Website Redesign Outsourcing: A Safe Migration Checklist",
-    "excerpt": "A plain plan for moving pages, search signals, accounts, and approvals when a Philippines-based team helps redesign an existing website.",
-    "minutes": 13
-  },
-  {
-    "slug": "philippines-website-design-outsourcing-accessible-handoff",
-    "title": "Philippines Website Design Outsourcing: An Accessible Handoff Plan",
-    "excerpt": "A practical way to brief, review, and take ownership of website design work completed by a Philippines-based team.",
-    "minutes": 12
-  },] as const;
+export const blogPosts: ReadonlyArray<{slug: string; title: string; excerpt: string; minutes: number}> = [];
 export const stats = [{label:'Typical savings target',value:'30-60%',note:'depends on role, management, and local hiring plan'},{label:'Best pilot length',value:'14 days',note:'enough time to test quality before scaling'},{label:'Start with',value:'5-10 tasks',note:'clear recurring tasks beat vague job descriptions'}] as const;
 
 export const blogDetails = {
