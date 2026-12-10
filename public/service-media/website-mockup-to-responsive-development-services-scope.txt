@@ -14,3 +14,24 @@ The site owner approves the launch, production access and any third-party costs.
 
 Contact
 https://websitedesignoutsource.com/contact-us
+
+Coverage and measurement
+Set the coverage window Describe when work actually arrives. Bring a normal period and a busy period, the cut-off for same-day handling and the local time zone of the team waiting on the result. Include any time spent waiting for site owner approval. That waiting time affects the handoff even when the preparation itself is quick.
+
+Decide what belongs in the agreement Use the proposed scope for Mockup-to-Responsive Website Development with Breakpoint Testing Evidence to separate repeatable work from exceptions that need a fresh estimate. Agree what counts as one finished item. A request that returns twice for missing information can require more handling than its final status suggests.
+
+Keep a usable handover Choose a place in your approved system for the current instructions, a completed example and the list of open decisions. For this service, a useful example to discuss is sample breakpoint testing report with screenshots comparing the approved mockup to the built pages. Make clear which material the team may retain and who updates it when the process changes.
+
+Set the coverage window Decide what happens to requests received near closing time. A draft may be possible before the end of the shift while a final response needs a reviewer the next morning. Write down how the requester will know which outcome to expect.
+
+Decide what belongs in the agreement Ask how changes in volume, additional source systems or a new approval step would affect staffing and coverage. Have both sides describe the same sample request in their own words before agreeing to the scope. Differences in those descriptions are easier to resolve before recurring work begins.
+
+Keep a usable handover At the first review, compare the agreed steps with what happened on the busiest day. Preserve shortcuts that still leave a traceable result. Update any instruction that repeatedly sends work back to the same person for clarification. Give the revised version a date and owner before the next shift uses it.
+
+Time to a usable result Choose one starting event and one finishing event. For “Mockup Review and Build Planning”, decide whether the clock starts when a request arrives or when the required inputs are available. For the finish, use a result the receiving person can actually act on. A file sent for approval and a file accepted by the reviewer are two different events.
+
+First-pass acceptance Take a sample of completed items and count how many the reviewer could accept on the first pass. Write the denominator alongside the percentage. For example, eight items accepted out of ten submitted is easier to interpret than a percentage with no batch size. This is an example calculation; the target belongs to your team.
+
+Time to a usable result Capture both preparation time and time spent waiting for somebody else. If requests sit in a queue for a day before anybody opens them, adding a faster checklist will have little effect on the wait. Review where the oldest items spent their time before deciding which part of the process needs more coverage.
+
+First-pass acceptance For each return, label the reason and select one correction to test on the next batch. For review support, start by checking the source fields: item ID, acceptance criteria, evidence source and reviewer. Compare like periods and similar work types. A run of unusually complex cases can shift the result even if the underlying process stayed the same.
