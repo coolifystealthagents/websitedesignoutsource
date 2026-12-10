@@ -1,0 +1,16 @@
+Website Bug Fixing and Ongoing Support
+Website Design Outsource
+
+Ticket intake and triage with reproduction of reported issues
+Root-cause diagnosis and fixes for front-end and CMS bugs
+Verification across browsers and devices with notes on each resolved ticket
+
+Illustrative evidence to request
+Sample resolved-ticket log with root-cause notes and cross-browser verification evidence
+
+Review owner
+Site owner
+The site owner approves the launch, production access and any third-party costs.
+
+Contact
+https://websitedesignoutsource.com/contact-us

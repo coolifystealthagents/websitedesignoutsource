@@ -1,0 +1,16 @@
+Website Accessibility Remediation
+Website Design Outsource
+
+Audit and Issue Log: automated scans and manual checks mapped to WCAG success criteria
+Remediation: code and design fixes for contrast, keyboard navigation, labels, alt text and focus states
+Verification and Report: before/after scan results plus a fixed-issues list
+
+Illustrative evidence to request
+Sample WCAG audit report with a fixed-issues list and before/after automated scan results
+
+Review owner
+Site owner
+The site owner approves the launch, production access and any third-party costs.
+
+Contact
+https://websitedesignoutsource.com/contact-us

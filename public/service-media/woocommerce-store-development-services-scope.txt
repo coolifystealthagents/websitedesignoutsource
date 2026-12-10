@@ -1,0 +1,16 @@
+WooCommerce Store Development
+Website Design Outsource
+
+Store setup with product catalog, payment gateway, and shipping configuration
+Custom theme or plugin work and API integrations where required
+Checkout testing and launch checklist with admin documentation
+
+Illustrative evidence to request
+Configured WooCommerce store example showing products, payment gateway, and shipping setup, plus a sample test-order checklist
+
+Review owner
+Site owner
+The site owner approves the launch, production access and any third-party costs.
+
+Contact
+https://websitedesignoutsource.com/contact-us

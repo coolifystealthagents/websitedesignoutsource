@@ -1,0 +1,16 @@
+Next.js Website Development
+Website Design Outsource
+
+Scope of Next.js builds (marketing sites, dynamic web apps, headless CMS integrations)
+Development process and tech stack (SSR/SSG, API integrations, performance optimization)
+Handover, QA, and ongoing support options
+
+Illustrative evidence to request
+Next.js project example or live demo showing dynamic content, rendering approach, and page-speed results
+
+Review owner
+Site owner
+The site owner approves the launch, production access and any third-party costs.
+
+Contact
+https://websitedesignoutsource.com/contact-us

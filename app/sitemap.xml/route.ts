@@ -12,7 +12,7 @@ export async function GET() {
   const blogPages = Array.from({ length: Math.max(1, Math.ceil(allBlogPosts.length / 20)) }, (_, index) => index + 1)
     .filter((page) => page > 1)
     .map((page) => `/blog/page/${page}`);
-  const urls = [
+  const urls = [...["/services/website-redesign-services", "/services/website-platform-migration-services", "/services/seo-safe-site-migration", "/services/outsource-web-design-capacity", "/services/offshore-web-development-team", "/services/website-qa-testing", "/services/woocommerce-store-development-services", "/services/shopify-theme-customization-services", "/services/next-js-maintenance-and-support", "/services/lead-generation-landing-page-design", "/services/pre-launch-landing-page-design", "/services/wordpress-plugin-integration-with-existing-site", "/services/ux-audit-and-optimization", "/services/website-mockup-to-responsive-development-services", "/services/website-backup-and-recovery-setup-services", "/services/outsourced-website-ux-research-services", "/services/website-bug-fixing-services", "/services/website-design-documentation-services", "/services/woocommerce-content-and-product-uploads", "/services/small-business-website-redesign", "/services/website-redesign-analytics-setup", "/services/seo-friendly-next-js-apps"],
     ...aug19Paths,
     ...pages,
     ...fleetServices.map((service) => `/services/${service.slug}`),
