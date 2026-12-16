@@ -35,8 +35,15 @@ function inline(value: string): ReactNode[] {
   if (cursor < text.length) nodes.push(text.slice(cursor));
   return nodes;
 }
-export function renderArticleBody(source: string) {
-  const lines = source.split('\n'); const output: ReactNode[] = []; let list: string[] = []; let ordered = false;
+function ArticleBanner({ variant, eyebrow, title, body, label }: { variant: 'top' | 'middle'; eyebrow: string; title: string; body: string; label: string }) {
+  return <aside className={`article-banner article-banner-${variant}`} data-article-banner aria-label={title}>
+    <div className="article-banner-copy"><p className="article-banner-eyebrow">{eyebrow}</p><p className="article-banner-title">{title}</p><p>{body}</p></div>
+    <a className="button button-primary article-cta-button" data-banner-cta href="/contact-us">{label}</a>
+  </aside>;
+}
+
+export function renderArticleBody(source: string, withBanners = false) {
+  const lines = source.split('\n'); const output: ReactNode[] = []; const h2Indexes: number[] = []; let list: string[] = []; let ordered = false;
   const flush = (key: number) => { if (!list.length) return; const items = list.map((item, i) => <li key={i}>{inline(item)}</li>); output.push(ordered ? <ol key={`ol-${key}`}>{items}</ol> : <ul key={`ul-${key}`}>{items}</ul>); list = []; };
   lines.forEach((line, index) => {
     const value = line.trim();
@@ -45,12 +52,27 @@ export function renderArticleBody(source: string) {
     if (unordered || numbered) { const nextOrdered = Boolean(numbered); if (list.length && ordered !== nextOrdered) flush(index); ordered = nextOrdered; list.push((unordered || numbered)![1]); return; }
     flush(index);
     if (value.startsWith('### ')) output.push(<h3 id={headingId(value.slice(4), index)} key={index}>{cleanVisibleText(value.slice(4))}</h3>);
-    else if (value.startsWith('## ')) output.push(<h2 id={headingId(value.slice(3), index)} key={index}>{cleanVisibleText(value.slice(3))}</h2>);
+    else if (value.startsWith('## ')) { h2Indexes.push(output.length); output.push(<h2 id={headingId(value.slice(3), index)} key={index}>{cleanVisibleText(value.slice(3))}</h2>); }
     else if (value.startsWith('> ')) output.push(<blockquote key={index}><p>{inline(value.slice(2))}</p></blockquote>);
     else output.push(<p key={index}>{inline(value)}</p>);
   });
   flush(lines.length);
-  return output;
+  if (!withBanners || !output.length) return output;
+  const topAt = h2Indexes.length ? h2Indexes[0] : Math.min(output.length, 4);
+  const midpoint = output.length / 2;
+  const middleCandidates = h2Indexes.filter((i) => i > topAt);
+  let midAt = middleCandidates.length
+    ? middleCandidates.reduce((best, i) => (Math.abs(i - midpoint) < Math.abs(best - midpoint) ? i : best), middleCandidates[0])
+    : Math.floor(output.length / 2);
+  if (midAt <= topAt) midAt = Math.max(topAt + 1, Math.floor(output.length / 2));
+  const result: ReactNode[] = [];
+  output.forEach((node, i) => {
+    if (i === topAt) result.push(<ArticleBanner key="article-banner-top" variant="top" eyebrow="Start with a clear brief" title="Turn your website goal into a scoped brief." body="Share the pages, platform, deadline, and approval owner so the first handoff starts clean." label="Discuss your project" />);
+    if (i === midAt) result.push(<ArticleBanner key="article-banner-middle" variant="middle" eyebrow="Keep the project moving" title="Check scope and ownership before work begins." body="A short written scope keeps design, feedback, and launch checks on schedule." label="Plan a website handoff" />);
+    result.push(node);
+  });
+  if (topAt >= output.length) result.push(<ArticleBanner key="article-banner-top" variant="top" eyebrow="Start with a clear brief" title="Turn your website goal into a scoped brief." body="Share the pages, platform, deadline, and approval owner so the first handoff starts clean." label="Discuss your project" />);
+  return result;
 }
 
 const topicRules = [
@@ -71,5 +93,5 @@ export function EditorialArticle({ post, kind, canonical }: { post: ArticleRecor
   const headings = articleHeadings(post.body); const image = post.image && post.image !== genericImage ? post.image : undefined;
   const published = displayDate(post.published); const modified = displayDate(post.updated || post.published);
   const schema = {'@context':'https://schema.org','@type':kind === 'Blog' ? 'BlogPosting' : 'Article',headline:cleanVisibleText(post.title),description:cleanVisibleText(post.excerpt),url:canonical,mainEntityOfPage:canonical,datePublished:post.published,dateModified:post.updated || post.published,author:{'@type':'Organization',name:'Website Design Outsource'},publisher:{'@type':'Organization',name:'Website Design Outsource'}};
-  return <main className="editorial-page"><JsonLd data={schema}/><header className="article-opening"><div className="article-opening-copy"><p className="section-label">{kind} field note</p><h1>{cleanVisibleText(post.title)}</h1><p className="article-dek">{cleanVisibleText(post.excerpt)}</p><div className="article-meta"><span>Published by Website Design Outsource</span><time dateTime={post.published}>Published {published}</time>{post.updated ? <time dateTime={post.updated}>Updated {modified}</time> : null}<span>{Math.max(4, Math.ceil(post.body.split(/\s+/).length / 220))} minute read</span></div></div>{image ? <figure className="article-photo"><img src={image} alt={`Visual guide for ${cleanVisibleText(post.title)}`} width="1200" height="630" loading="eager" /></figure> : <TopicHero title={post.title} kind={kind}/>}</header><div className="article-layout"><article className="article-content"><EditorialToc items={headings} mode="mobile"/>{renderArticleBody(post.body)}<section className="article-next"><h2>Turn the guidance into a reviewable handoff</h2><p>Record the owner, input, acceptance condition, evidence, and escalation point before production begins. That small contract makes the work easier to inspect and approve.</p><a href="/contact-us">Plan a website production handoff</a></section></article><EditorialToc items={headings}/></div><CTA/></main>;
+  return <main className="editorial-page"><JsonLd data={schema}/><header className="article-opening"><div className="article-opening-copy"><p className="section-label">{kind} field note</p><h1>{cleanVisibleText(post.title)}</h1><p className="article-dek">{cleanVisibleText(post.excerpt)}</p><div className="article-meta"><span>Published by Website Design Outsource</span><time dateTime={post.published}>Published {published}</time>{post.updated ? <time dateTime={post.updated}>Updated {modified}</time> : null}<span>{Math.max(4, Math.ceil(post.body.split(/\s+/).length / 220))} minute read</span></div></div>{image ? <figure className="article-photo"><img src={image} alt={`Visual guide for ${cleanVisibleText(post.title)}`} width="1200" height="630" loading="eager" /></figure> : <TopicHero title={post.title} kind={kind}/>}</header><div className="article-layout"><article className="article-content"><EditorialToc items={headings} mode="mobile"/>{renderArticleBody(post.body, true)}<section className="article-next article-banner article-banner-bottom" data-article-banner><div className="article-banner-copy"><p className="article-banner-eyebrow">Start with a real brief</p><h2>Turn the guidance into a reviewable handoff</h2><p>Record the owner, input, acceptance condition, evidence, and escalation point before production begins. That small contract makes the work easier to inspect and approve.</p></div><a className="button button-primary article-cta-button" data-banner-cta href="/contact-us">Plan a website production handoff</a></section></article><EditorialToc items={headings}/></div><CTA/></main>;
 }

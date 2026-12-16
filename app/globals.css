@@ -58,3 +58,20 @@ html{scroll-behavior:smooth}body{background:var(--studio-paper);color:var(--stud
 /* Oct 24 QA: body overflow-x:hidden makes a scroll container that breaks sticky; the grid uses align-items:start so the sidebar must stretch for its inner sticky panel to hold. */
 body{overflow-x:clip}
 .article-sidebar{align-self:stretch}
+
+/* Sheet CTA banners and sidebar button */
+.article-sidebar{position:sticky;top:6.5rem;align-self:start;height:calc(100vh - 6.75rem);max-height:calc(100vh - 6.75rem);overflow-y:auto;overscroll-behavior:contain}
+.article-sidebar-scroll{position:static;max-height:none;overflow:visible}
+.article-banner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;margin:2.2rem 0;padding:1.5rem 1.7rem;background:#183432;color:#fff}
+.article-banner-copy{min-width:0}
+.article-banner .article-banner-eyebrow{margin:0 0 .35rem;color:#ffb38a;font-size:.74rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.article-banner .article-banner-title{margin:0 0 .4rem;font-family:var(--display-font);font-size:1.55rem;line-height:1.12;color:#fff}
+.article-banner p{color:#c9d8d5;font-size:.95rem;line-height:1.55;margin:0}
+.article-banner h2{font-family:var(--display-font);font-size:1.7rem;line-height:1.12;color:#fff;margin:0 0 .5rem}
+.article-banner a.article-cta-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:48px;min-width:44px;padding:.8rem 1.1rem;background:var(--studio-orange);color:#fff;border:1px solid transparent;font-weight:800;text-decoration:none;line-height:1.25;box-shadow:none}
+.article-banner a.article-cta-button:hover{background:#d94e1b}
+.article-banner-bottom{margin-top:3rem}
+.article-next a.article-cta-button{text-decoration:none;color:#fff}
+.sidebar-support a.sidebar-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:1rem;padding:.8rem 1rem;background:var(--studio-orange);color:#fff;text-decoration:none;box-shadow:none;border:1px solid transparent}
+.sidebar-support a.sidebar-cta:hover{background:#d94e1b}
+@media(max-width:700px){.article-banner{flex-direction:column;align-items:flex-start}.article-banner a.article-cta-button{width:100%}}
