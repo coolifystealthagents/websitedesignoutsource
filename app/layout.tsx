@@ -14,4 +14,6 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
           data-website-id="dc_fdtql5014pg5cz"
           data-domain="websitedesignoutsource.com"
           strategy="afterInteractive"
-        /></body></html>}
+        /><PostCoverAssets /></body></html>}
+
+import PostCoverAssets from "./PostCoverAssets";
