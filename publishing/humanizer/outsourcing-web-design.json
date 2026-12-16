@@ -1,0 +1,26 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourcing-web-design-before.md",
+  "before_sha256": "ddbe925eabefaa55d512d2e31ae4b22da194ef67fac1a9dd41f258d5a85da704",
+  "audit_path": "publishing/humanizer/outsourcing-web-design-audit.md",
+  "final_sha256": "f411056f50c14d00ea5d83a7dbe9f8ac0f2af0f6c2c49e8cfa3f098617a20bd1",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "outsourcing web design",
+    "What is web design outsourcing?",
+    "Advantages for small and medium businesses",
+    "How to choose the right outsourcing partner",
+    "How does the service handoff work?",
+    "Common challenges and solutions",
+    "Examples of successful outsourcing models",
+    "What are the benefits of outsourcing web design?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
