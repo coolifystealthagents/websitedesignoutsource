@@ -75,3 +75,7 @@ body{overflow-x:clip}
 .sidebar-support a.sidebar-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:1rem;padding:.8rem 1rem;background:var(--studio-orange);color:#fff;text-decoration:none;box-shadow:none;border:1px solid transparent}
 .sidebar-support a.sidebar-cta:hover{background:#d94e1b}
 @media(max-width:700px){.article-banner{flex-direction:column;align-items:flex-start}.article-banner a.article-cta-button{width:100%}}
+
+
+/* Contrast for editorial labels, controls and section headings */
+html:root body main > header.article-opening > div.article-opening-copy > p.section-label{color:#9c411f!important}
