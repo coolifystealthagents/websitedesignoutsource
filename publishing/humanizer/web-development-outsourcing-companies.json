@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/web-development-outsourcing-companies-before.md",
+  "before_sha256": "9452d7dfe01757b51eb34b1130b7d85dbf5f28f7843143f72c18ba63b1e4fc87",
+  "audit_path": "publishing/humanizer/web-development-outsourcing-companies-audit.md",
+  "final_sha256": "890c07e1819e1c548b9d359eaffaa6f968497a381c093dda6565a99f56024588",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "web development outsourcing companies",
+    "Overview of top web development outsourcing companies in the USA",
+    "Criteria for evaluating outsourcing firms",
+    "Comparison of services offered",
+    "Benefits of outsourcing web development",
+    "How does the service handoff work?",
+    "Tips for engaging with outsourcing companies",
+    "Frequently asked questions",
+    "How do I choose a web development outsourcing company?",
+    "What should a written quote include?",
+    "Can an outside team work with our staff?",
+    "Related Articles"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
