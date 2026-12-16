@@ -45,17 +45,31 @@ function ArticleBanner({ variant, eyebrow, title, body, label }: { variant: 'top
 export function renderArticleBody(source: string, withBanners = false) {
   const lines = source.split('\n'); const output: ReactNode[] = []; const h2Indexes: number[] = []; let list: string[] = []; let ordered = false;
   const flush = (key: number) => { if (!list.length) return; const items = list.map((item, i) => <li key={i}>{inline(item)}</li>); output.push(ordered ? <ol key={`ol-${key}`}>{items}</ol> : <ul key={`ul-${key}`}>{items}</ul>); list = []; };
-  lines.forEach((line, index) => {
+  const cells = (line: string) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim());
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
     const value = line.trim();
-    if (!value || value.startsWith('# ')) { flush(index); return; }
+    const next = lines[index + 1]?.trim() || '';
+    if (value.startsWith('|') && /^\|?\s*:?-{3,}/.test(next)) {
+      flush(index);
+      const tableKey = index;
+      const header = cells(value);
+      const rows: string[][] = [];
+      index += 2;
+      while (index < lines.length && lines[index].trim().startsWith('|')) { rows.push(cells(lines[index])); index += 1; }
+      index -= 1;
+      output.push(<div className="article-table-wrap" role="region" aria-label="Article table" tabIndex={0} key={`table-${tableKey}`}><table><thead><tr>{header.map((cell, cellIndex) => <th key={cellIndex}>{inline(cell)}</th>)}</tr></thead><tbody>{rows.map((row, rowIndex) => <tr key={rowIndex}>{header.map((_, cellIndex) => <td key={cellIndex}>{inline(row[cellIndex] || '')}</td>)}</tr>)}</tbody></table></div>);
+      continue;
+    }
+    if (!value || value.startsWith('# ')) { flush(index); continue; }
     const unordered = value.match(/^[-*]\s+(.+)/); const numbered = value.match(/^\d+\.\s+(.+)/);
-    if (unordered || numbered) { const nextOrdered = Boolean(numbered); if (list.length && ordered !== nextOrdered) flush(index); ordered = nextOrdered; list.push((unordered || numbered)![1]); return; }
+    if (unordered || numbered) { const nextOrdered = Boolean(numbered); if (list.length && ordered !== nextOrdered) flush(index); ordered = nextOrdered; list.push((unordered || numbered)![1]); continue; }
     flush(index);
     if (value.startsWith('### ')) output.push(<h3 id={headingId(value.slice(4), index)} key={index}>{cleanVisibleText(value.slice(4))}</h3>);
     else if (value.startsWith('## ')) { h2Indexes.push(output.length); output.push(<h2 id={headingId(value.slice(3), index)} key={index}>{cleanVisibleText(value.slice(3))}</h2>); }
     else if (value.startsWith('> ')) output.push(<blockquote key={index}><p>{inline(value.slice(2))}</p></blockquote>);
     else output.push(<p key={index}>{inline(value)}</p>);
-  });
+  }
   flush(lines.length);
   if (!withBanners || !output.length) return output;
   const topAt = h2Indexes.length ? h2Indexes[0] : Math.min(output.length, 4);
