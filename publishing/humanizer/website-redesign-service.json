@@ -1,0 +1,33 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/website-redesign-service-before.md",
+  "before_sha256": "e35f00476ff791be90dea1c7a7236cb9b1cd6fa80f8891ba1d3da09a9aa13a89",
+  "audit_path": "publishing/humanizer/website-redesign-service-audit.md",
+  "final_sha256": "d6f20ba9c7a0f71cc990a29bc307a36b58c053dc5deb56d660192985fd097e52",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "website redesign service",
+    "Introduction to website redesign services",
+    "Different service options by budget",
+    "Small refresh or template update",
+    "Mid-size custom redesign",
+    "Full rebuild or replatform",
+    "Ongoing care plans",
+    "How to choose the right redesign service",
+    "Benefits of professional redesign",
+    "Examples of redesign outcomes",
+    "Frequently asked questions",
+    "What should I expect from a website redesign service?",
+    "How long does a redesign take?",
+    "Should I keep my old page links?",
+    "Related Articles"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
