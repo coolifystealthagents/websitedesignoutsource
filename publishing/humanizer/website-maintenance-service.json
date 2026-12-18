@@ -1,0 +1,33 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/website-maintenance-service-before.md",
+  "before_sha256": "9095069cf538fbcebf35994b9e6ea58b892cffd38d1a557f232176e9f76e24c9",
+  "audit_path": "publishing/humanizer/website-maintenance-service-audit.md",
+  "final_sha256": "25f5c2362bb10dfc70e866fed901b1d6084521685738af62725a2647c661be8a",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "website maintenance service",
+    "Importance of website maintenance",
+    "Overview of top maintenance companies in the USA",
+    "WP Buffs",
+    "GoWP",
+    "SiteCare",
+    "Website Maintenance LLC",
+    "Key services offered by maintenance providers",
+    "Benefits of regular website upkeep",
+    "How to select a maintenance service",
+    "Frequently asked questions",
+    "Why is website maintenance important?",
+    "How much does a website maintenance service cost?",
+    "What should a monthly care plan include?",
+    "Related Articles"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
