@@ -1,0 +1,41 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/web-design-outsourcing-philippines-before.md",
+  "before_sha256": "53cbcba3c99a1990c31675e8fa0acbb98c70d64383dbfa201f0462a552ad4bb6",
+  "audit_path": "publishing/humanizer/web-design-outsourcing-philippines-audit.md",
+  "final_sha256": "72314bee362eda6c9fe2c7a4c3ccc67504cd41ef75dc9df35e6d287b55c04a77",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "web design outsourcing philippines",
+    "Overview of web design outsourcing in the Philippines",
+    "Advantages of outsourcing to the Philippines",
+    "Lower cost with room for care",
+    "Strong English skills",
+    "One clock and easy overlap",
+    "A deep pool of creative talent",
+    "Common services offered by Filipino web design teams",
+    "UI and layout design",
+    "Landing pages and full sites",
+    "WordPress and CMS builds",
+    "Brand and graphics",
+    "Fixes, audits, and upkeep",
+    "How to engage and manage offshore teams",
+    "Write a clear brief",
+    "Set the tools and the feedback loop",
+    "Plan feedback rounds",
+    "Protect access and files",
+    "Check the launch like a user",
+    "Success stories and client experiences",
+    "Frequently asked questions",
+    "What makes the Philippines a popular outsourcing destination for web design?",
+    "Related Articles"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
