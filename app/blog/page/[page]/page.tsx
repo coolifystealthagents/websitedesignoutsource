@@ -1,3 +1,5 @@
+import { withPageSharing } from '../../../lib/page-metadata';
+import libraryData from '../../../library-data.json';
 import { blogPosts } from "../../../data";
 import { contentBlogPosts } from "../../../content-library";
 import { BlogListing, PAGE_SIZE } from "../../blog-listing";
@@ -13,11 +15,11 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }) {
   const { page } = await params;
-  return {
-    title: `Blog - Page ${page}`,
-    description: `Website design outsourcing guides, page ${page}.`,
-    alternates: { canonical: `/blog/page/${page}` },
-  };
+  const firstPage = page === '1';
+  return withPageSharing({
+    title: firstPage ? 'Blog' : `Blog - Page ${page}`,
+    description: firstPage ? libraryData.blog.intro : `Website design outsourcing guides, page ${page}.`,
+  }, firstPage ? '/blog' : `/blog/page/${page}`, { url: libraryData.blog.image, alt: libraryData.blog.alt });
 }
 export default async function NumberedBlogPage({
   params,
