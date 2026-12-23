@@ -45,3 +45,51 @@
 .ip-contact .ip-form-panel form>label:not(.privacy-check):not(.honeypot){grid-column:auto;display:block}.ip-contact .ip-form-panel form>label:has(textarea){grid-column:1/-1}.ip-contact .ip-form-panel label>span[aria-hidden=true]{display:inline}.ip-contact .ip-form-panel label>:is(input,select,textarea){margin-top:4px}.ip-contact .ip-form-panel .form-help{margin:0;font-size:11px;line-height:1.3}.ip-contact .ip-form-panel .form-wide:not(label){grid-column:1/-1}
 
 .ip-page.ip-contact .ip-form-panel form>label:has(input[type=email]){grid-column:1/-1}
+
+/* Contact content is server rendered; use browser-native scroll animations
+   for the below-fold motion instead of loading the GSAP hydration runtime. */
+.ip-contact .ip-contact-top,
+.ip-contact .ip-form-panel {
+  contain: layout style;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ip-contact .ip-team figure {
+      animation: contact-team-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 2% entry 35%;
+    }
+    .ip-contact .ip-next article {
+      animation: contact-card-enter ease-out both;
+      animation-timeline: view();
+      animation-range: entry 7% entry 40%;
+    }
+  }
+}
+@keyframes contact-team-enter {
+  from { transform: translateY(12px) scale(.97); }
+  to { transform: none; }
+}
+@keyframes contact-card-enter {
+  from { transform: translateY(16px); opacity: .85; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Mobile readers do not need the long review, team and FAQ layout until
+   scrolling toward it. Reserve each section's typical content height. */
+@supports (content-visibility: auto) {
+  @media (max-width: 480px) {
+    .ip-contact > :is(.ip-team, .ip-preparation, .ip-reviews, .ip-next, .ip-faq) {
+      content-visibility: auto;
+    }
+    .ip-contact > .ip-team { contain-intrinsic-block-size: auto 785px; }
+    .ip-contact > .ip-preparation { contain-intrinsic-block-size: auto 328px; }
+    .ip-contact > .ip-reviews { contain-intrinsic-block-size: auto 386px; }
+    .ip-contact > .ip-next { contain-intrinsic-block-size: auto 618px; }
+    .ip-contact > .ip-faq { contain-intrinsic-block-size: auto 410px; }
+    main:has(> .ip-contact) + .rf-footer {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 790px;
+    }
+  }
+}
