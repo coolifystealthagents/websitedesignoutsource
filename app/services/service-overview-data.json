@@ -1,0 +1,75 @@
+{
+  "heading": "From your first brief to a better website.",
+  "intro": "Find design, development, platform and maintenance support with clearly defined deliverables, testing and a practical handoff.",
+  "directory": "Website design and development services",
+  "dirIntro": "Find the recurring work your team needs to assign within a clear scope.",
+  "scopeTitle": "A clear brief, a useful handoff",
+  "scopeIntro": "Agree on the required inputs, expected output, permissions and decision owner before assigning the work.",
+  "scope": [
+    [
+      "Interface design, development and platform implementation",
+      "Define routine tasks, required inputs and approved operating instructions."
+    ],
+    [
+      "Performance, accessibility, launch and ongoing maintenance",
+      "Maintain records, track handoffs and bring exceptions to the named reviewer."
+    ],
+    [
+      "Decisions and approvals",
+      "Your team approves creative direction, published content, access, financial commitments, live deployment and final acceptance."
+    ]
+  ],
+  "workflow": [
+    [
+      "Define the assignment",
+      "Start with a website redesign or development workstream. Agree on volume, priorities and expected output."
+    ],
+    [
+      "Match relevant experience",
+      "Discuss the systems, skills and hours of coverage required for the assignment."
+    ],
+    [
+      "Set up the handoff",
+      "Confirm approved briefs, source assets, systems access and acceptance criteria. Agree on an initial representative assignment."
+    ],
+    [
+      "Review and refine",
+      "With your named owner, review responsive layouts, documented tests and unresolved issues before expanding the scope."
+    ]
+  ],
+  "faqIntro": "Clarify the assignment, access and review responsibilities before starting.",
+  "faq": [
+    [
+      "Can we start with a website redesign or development workstream?",
+      "Yes. Agree on the expected output, recurring tasks and named reviewer before adding related responsibilities."
+    ],
+    [
+      "Can the assistant work in our existing systems?",
+      "Discuss approved briefs, source assets, systems access and acceptance criteria during scoping. Your team controls permissions and training."
+    ],
+    [
+      "Who approves the completed work?",
+      "Your team approves creative direction, published content, access, financial commitments, live deployment and final acceptance."
+    ],
+    [
+      "What should we prepare for the first consultation?",
+      "Bring a redacted example, expected workload and review criteria. Discuss how to review responsive layouts, documented tests and unresolved issues."
+    ]
+  ],
+  "close": [
+    "Discuss the work you need to hand over.",
+    "Share the recurring tasks, systems, coverage requirements and review process. We can help define a useful starting assignment."
+  ],
+  "heroId": "",
+  "ctaId": "",
+  "directoryId": "",
+  "scopeCtaId": "",
+  "heroLabel": "Contact us",
+  "ctaLabel": "Book a Free Consultation",
+  "hero": {
+    "src": "/service-overview/hero.webp",
+    "alt": "Designers reviewing photographs and colour palettes",
+    "width": 1320,
+    "height": 881
+  }
+}

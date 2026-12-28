@@ -1,0 +1,214 @@
+[
+  {
+    "name": "Design & redesign",
+    "items": [
+      {
+        "path": "/services/website-ui-design",
+        "title": "Website UI Design",
+        "description": "Design page layouts, components and interaction states from an agreed brief.",
+        "image": "/service-overview/24cb65ebd779.webp"
+      },
+      {
+        "path": "/services/website-redesign-services",
+        "title": "Website Redesign Services",
+        "description": "Refresh existing interfaces with clear design and review checkpoints.",
+        "image": "/service-overview/95a9efd389d6.webp"
+      },
+      {
+        "path": "/services/ux-audit-and-optimization",
+        "title": "UX Audit & User Experience Improvements",
+        "description": "Document usability issues and prioritize improvements with your team.",
+        "image": "/service-overview/dd4ac5b4a565.webp"
+      },
+      {
+        "path": "/services/outsourced-website-ux-research-services",
+        "title": "Outsourced Website UX Research & Usability Testing Support",
+        "description": "Run approved research sessions and organize findings for review.",
+        "image": "/service-overview/246a0c4c33a4.webp"
+      },
+      {
+        "path": "/services/small-business-website-redesign",
+        "title": "Affordable Website Redesign for Small Businesses",
+        "description": "Plan and implement scoped redesigns for small business websites.",
+        "image": "/service-overview/0b557a0ab2c2.webp"
+      },
+      {
+        "path": "/services/website-redesign-analytics-setup",
+        "title": "Post-Launch Analytics & Performance Tracking Setup",
+        "description": "Configure approved analytics and verify event tracking after launch.",
+        "image": "/service-overview/7d056de4f1df.webp"
+      },
+      {
+        "path": "/services/design-system-production",
+        "title": "Design System Production",
+        "description": "Create reusable interface components and document design decisions.",
+        "image": "/service-overview/d71dfb67d37c.webp"
+      }
+    ]
+  },
+  {
+    "name": "Platforms & development",
+    "items": [
+      {
+        "path": "/services/nextjs-website-development",
+        "title": "Next.js Website Development",
+        "description": "Build responsive Next.js pages from an approved specification.",
+        "image": "/service-overview/8c3154317267.webp"
+      },
+      {
+        "path": "/services/wordpress-website-builds",
+        "title": "WordPress Website Builds",
+        "description": "Implement WordPress pages, themes and agreed functionality.",
+        "image": "/service-overview/4747b387cad2.webp"
+      },
+      {
+        "path": "/services/shopify-store-design",
+        "title": "Shopify Store Design",
+        "description": "Design and configure Shopify storefronts and product layouts.",
+        "image": "/service-overview/b4a3e18f4d07.webp"
+      },
+      {
+        "path": "/services/offshore-web-development-team",
+        "title": "Dedicated Offshore Web Development Staffing",
+        "description": "Support defined development workstreams within your team's review process.",
+        "image": "/service-overview/00b144a694be.webp"
+      },
+      {
+        "path": "/services/woocommerce-store-development-services",
+        "title": "WooCommerce Store Development",
+        "description": "Build configured WooCommerce stores and approved commerce workflows.",
+        "image": "/service-overview/82ca2dc58c7f.webp"
+      },
+      {
+        "path": "/services/shopify-theme-customization-services",
+        "title": "Shopify Theme Customization",
+        "description": "Customize Shopify themes around approved storefront requirements.",
+        "image": "/service-overview/4761099154e3.webp"
+      },
+      {
+        "path": "/services/wordpress-plugin-integration-with-existing-site",
+        "title": "Seamless Plugin Integration with Existing WordPress Sites",
+        "description": "Integrate approved plugins and test compatibility with existing features.",
+        "image": "/service-overview/8be729659255.webp"
+      },
+      {
+        "path": "/services/website-mockup-to-responsive-development-services",
+        "title": "Mockup-to-Responsive Website Development with Breakpoint Testing Evidence",
+        "description": "Translate approved mockups into responsive pages and verify breakpoints.",
+        "image": "/service-overview/61afa9e413f0.webp"
+      },
+      {
+        "path": "/services/woocommerce-content-and-product-uploads",
+        "title": "WooCommerce Product Content Creation and Upload",
+        "description": "Prepare approved content and maintain WooCommerce product records.",
+        "image": "/service-overview/a75709f518e3.webp"
+      }
+    ]
+  },
+  {
+    "name": "Performance & accessibility",
+    "items": [
+      {
+        "path": "/services/core-web-vitals-optimization",
+        "title": "Core Web Vitals Optimization",
+        "description": "Measure key performance metrics and optimize identified bottlenecks.",
+        "image": "/service-overview/4f1d369363a0.webp"
+      },
+      {
+        "path": "/services/website-accessibility-remediation",
+        "title": "Website Accessibility Remediation",
+        "description": "Identify accessibility barriers and implement agreed remediation.",
+        "image": "/service-overview/fcb6a4b1df17.webp"
+      }
+    ]
+  },
+  {
+    "name": "Launch & ongoing support",
+    "items": [
+      {
+        "path": "/services/landing-page-design",
+        "title": "Landing Page Design",
+        "description": "Design conversion-focused landing pages with approved content.",
+        "image": "/service-overview/aa6e8b8947e2.webp"
+      },
+      {
+        "path": "/services/website-maintenance",
+        "title": "Website Maintenance",
+        "description": "Maintain website content, updates and approved technical fixes.",
+        "image": "/service-overview/00ff4a92a35f.webp"
+      },
+      {
+        "path": "/services/website-content-migration",
+        "title": "Website Content Migration",
+        "description": "Transfer existing content and verify destination parity.",
+        "image": "/service-overview/13e6945af31d.webp"
+      },
+      {
+        "path": "/services/website-platform-migration-services",
+        "title": "Website Platform Migration with URL Redirect Map and Content Parity Checks",
+        "description": "Plan platform migration, redirect mapping and content checks.",
+        "image": "/service-overview/ac50dc5a7d9b.webp"
+      },
+      {
+        "path": "/services/seo-safe-site-migration",
+        "title": "SEO-Preserving Website Redesign & Migration",
+        "description": "Preserve approved URLs, metadata and redirects through redesign.",
+        "image": "/service-overview/7eef5b79a32e.webp"
+      },
+      {
+        "path": "/services/outsource-web-design-capacity",
+        "title": "Overflow Web Design Capacity for Digital Marketing Agencies",
+        "description": "Provide additional scoped design capacity and clear review handoffs.",
+        "image": "/service-overview/cfc3e1f79c24.webp"
+      },
+      {
+        "path": "/services/website-qa-testing",
+        "title": "Website & Web Application QA Testing Services",
+        "description": "Test website interactions, layouts and agreed feature acceptance criteria.",
+        "image": "/service-overview/c16114cb4ee0.webp"
+      },
+      {
+        "path": "/services/next-js-maintenance-and-support",
+        "title": "Next.js Maintenance and Support Services",
+        "description": "Maintain Next.js functionality and resolve documented issues.",
+        "image": "/service-overview/6b86abb8cfd5.webp"
+      },
+      {
+        "path": "/services/lead-generation-landing-page-design",
+        "title": "Lead Generation Landing Page Design for B2B and Service Businesses",
+        "description": "Build landing pages with approved lead forms and tracking.",
+        "image": "/service-overview/c71496979df1.webp"
+      },
+      {
+        "path": "/services/pre-launch-landing-page-design",
+        "title": "Pre-Launch Teaser and Waitlist Landing Pages",
+        "description": "Design pre-launch waitlist pages and verify signup flow.",
+        "image": "/service-overview/3590051dbf69.webp"
+      },
+      {
+        "path": "/services/website-backup-and-recovery-setup-services",
+        "title": "Website Backup and Disaster Recovery Setup for Business Websites",
+        "description": "Configure approved backup and recovery procedures and test restoration.",
+        "image": "/service-overview/d80307bd7259.webp"
+      },
+      {
+        "path": "/services/website-bug-fixing-services",
+        "title": "Website Bug Fixing and Ongoing Support",
+        "description": "Diagnose reported bugs and implement reviewed fixes.",
+        "image": "/service-overview/e1934ae89175.webp"
+      },
+      {
+        "path": "/services/website-design-documentation-services",
+        "title": "Web Design Documentation and Handoff Services",
+        "description": "Document interface decisions, components and handoff requirements.",
+        "image": "/service-overview/62e0bf3102dc.webp"
+      },
+      {
+        "path": "/services/seo-friendly-next-js-apps",
+        "title": "High-Performance Next.js Development for Online Visibility",
+        "description": "Build accessible, performant Next.js pages with approved search metadata.",
+        "image": "/service-overview/2303602f5d5d.webp"
+      }
+    ]
+  }
+]
