@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { Header, Footer } from '../../components';
 import { blogPosts } from '../../data';
 import { contentBlogPosts } from '../../content-library';
+import { blogCover } from '../../lib/post-covers';
 import { withPageSharing } from '../../lib/page-metadata';
 import { normalizePosts } from '../../library-normalize';
 import { EditorialArticle, cleanVisibleText } from '../../editorial-system';
@@ -15,13 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = contentBlogPosts.find((item) => item.slug === slug) || blogPosts.find((item) => item.slug === slug);
   if (!post) return {};
   const canonical = `${baseUrl}/blog/${post.slug}`;
-  const generatedCovers: Record<string, string> = {
-    'benefits-outsourcing-web-design': '/post-covers-v1/11622fbb5bbb16fb13.webp',
-    'outsourcing-web-design': '/post-covers-v1/d769cb6478b0215d7e.webp',
-    'web-development-outsourcing-companies': '/post-covers-v1/83dab413a854b9ea76.webp',
-  };
   const [thumbnail] = normalizePosts([post]);
-  const generatedCover = generatedCovers[slug];
+  const generatedCover = blogCover(slug);
   return withPageSharing({ title: cleanVisibleText(post.title), description: cleanVisibleText(post.excerpt) }, canonical, {
     url: generatedCover || thumbnail.image,
     alt: generatedCover ? cleanVisibleText(post.title) : thumbnail.imageAlt,

@@ -5,7 +5,7 @@ import { mountAcrBrowser } from './lib/contact-browser';
 
 export function AcrClient() {
   useEffect(() => {
-    const tracking = mountAcrBrowser();
+    const tracking = mountAcrBrowser(true);
     return tracking.disconnect;
   }, []);
   return null;

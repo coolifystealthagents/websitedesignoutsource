@@ -27,3 +27,8 @@
 .lx-page.lx-engineering .lx-card-body h3{grid-row:auto}
 @media(max-width:1100px){.lx-page .lx-card-body{padding:24px}.lx-page.lx-engineering .lx-article{grid-template-columns:minmax(200px,.8fr) minmax(0,1.3fr)}}
 @media(max-width:700px){.lx-page .lx-card-body{padding:23px}.lx-page.lx-engineering .lx-article{display:flex;flex-direction:column}.lx-page.lx-engineering .lx-card-media{aspect-ratio:1200/630;min-height:0;height:auto;border-right:0;border-bottom:1px solid var(--rf-line)}.lx-page .lx-card-body h3{font-size:25px}}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lx-photo img { animation: lx-hero-reveal 1.2s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes lx-hero-reveal { from { transform:scale(1.045); } to { transform:scale(1); } }
+}

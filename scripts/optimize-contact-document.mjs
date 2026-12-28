@@ -2,12 +2,21 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import ts from "typescript";
 
-// The contact route is already prerendered by Next.js. Its direct document
-// needs only the native form, navigation and analytics handlers. Keep the
-// generated HTML, metadata, CSS and RSC entry point, and remove the hydration
-// bootstrap from this one static HTML document.
-const page = ".next/server/app/contact-us.html";
-const original = await readFile(page, "utf8");
+// Contact, legal pages and published service guides contain native HTML controls and links.
+// Their direct documents can use the same native analytics/form wiring while
+// retaining Next's RSC entry points for client-side navigation.
+const serviceRecords = JSON.parse(await readFile("app/services/_guide/pages.json", "utf8"));
+const documents = [
+  { page: ".next/server/app/contact-us.html", marker: 'id="contactPageForm"' },
+  ...["cancellation", "cancellation-policy", "privacy", "terms"].map(slug => ({
+    page: `.next/server/app/${slug}.html`,
+    marker: 'class="legal-page"',
+  })),
+  ...Object.keys(serviceRecords).map(slug => ({
+    page: `.next/server/app/services/${slug}.html`,
+    marker: 'class="vc-ledger"',
+  })),
+];
 const analytics = JSON.parse(await readFile("app/lib/analytics-config.json", "utf8"));
 const runtimeSource = await readFile("app/lib/contact-browser.ts", "utf8");
 if (/^\s*import\s/m.test(runtimeSource)) {
@@ -58,31 +67,34 @@ const hash = createHash("sha256").update(runtime).digest("hex").slice(0, 16);
 const filename = `contact-document-${hash}.js`;
 await writeFile(`.next/static/${filename}`, runtime);
 
-let removed = 0;
-let html = original.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, tag => {
-  if (/type="application\/ld\+json"/i.test(tag)) return tag;
-  // Next's emitted runtime chunks and inline Flight/bootstrap instructions.
-  if (/src="\/_next\/static\/chunks\//.test(tag) || /(?:self\.__next_[fs]|\(self\.__next_[fs])/.test(tag) || /globalThis\["TURBOPACK"\]/.test(tag)) {
-    removed++;
-    return "";
+for (const { page, marker } of documents) {
+  const original = await readFile(page, "utf8");
+  let removed = 0;
+  let html = original.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, tag => {
+    if (/type="application\/ld\+json"/i.test(tag)) return tag;
+    // Next's emitted runtime chunks and inline Flight/bootstrap instructions.
+    if (/src="\/_next\/static\/chunks\//.test(tag) || /(?:self\.__next_[fs]|\(self\.__next_[fs])/.test(tag) || /globalThis\["TURBOPACK"\]/.test(tag)) {
+      removed++;
+      return "";
+    }
+    return tag;
+  });
+  html = html.replace(/<link\b[^>]*href="\/_next\/static\/chunks\/[^"]+"[^>]*\/?\s*>/gi, tag =>
+    /as="script"/i.test(tag) ? "" : tag
+  );
+  if (removed === 0 || !html.includes(marker) || !html.includes("</head>")) {
+    throw new Error(`Expected prerendered native document was not found: ${page}`);
   }
-  return tag;
-});
-html = html.replace(/<link\b[^>]*href="\/_next\/static\/chunks\/[^"]+"[^>]*\/?\s*>/gi, tag =>
-  /as="script"/i.test(tag) ? "" : tag
-);
-if (removed === 0 || !html.includes('id="contactPageForm"') || !html.includes("</head>")) {
-  throw new Error("The expected prerendered contact document was not found.");
-}
 
-const scripts = [
-  `<script id="acr-tracker-config">window.ACR_TRACKER_CONFIG=${JSON.stringify(analytics.acr)};</script>`,
-  `<script src="/_next/static/${filename}" defer></script>`,
-].join("");
-html = html.replace("</head>", `${scripts}</head>`);
+  const scripts = [
+    `<script id="acr-tracker-config">window.ACR_TRACKER_CONFIG=${JSON.stringify(analytics.acr)};</script>`,
+    `<script src="/_next/static/${filename}" defer></script>`,
+  ].join("");
+  html = html.replace("</head>", `${scripts}</head>`);
 
-if (/<script\b[^>]*src="\/_next\/static\/chunks\//i.test(html) || /self\.__next_[fs]|globalThis\["TURBOPACK"\]/.test(html)) {
-  throw new Error("Unexpected framework bootstrap remains in the optimized contact document.");
+  if (/<script\b[^>]*src="\/_next\/static\/chunks\//i.test(html) || /self\.__next_[fs]|globalThis\["TURBOPACK"\]/.test(html)) {
+    throw new Error(`Unexpected framework bootstrap remains in ${page}`);
+  }
+  await writeFile(page, html);
+  console.log(`Optimized ${page}: removed ${removed} framework scripts; added ${filename}.`);
 }
-await writeFile(page, html);
-console.log(`Optimized contact document: removed ${removed} framework scripts; added ${filename}.`);

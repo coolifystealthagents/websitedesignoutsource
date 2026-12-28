@@ -18,7 +18,7 @@ export default function ThankYouPage() {
             <p className="sa-booking-kicker">You’re one step away.</p>
             <h1>Step 2 - Book A Meeting</h1>
             <p className="sa-booking-lead">No commitment. No risk. Just expert guidance.</p>
-            <img className="sa-booking-image" src="/thank-you-hero.png" alt="Stealth Agents team ready to help" width="619" height="402" />
+            <img className="sa-booking-image" src="/thank-you-hero-responsive-619.webp" srcSet="/thank-you-hero-responsive-480.webp 480w, /thank-you-hero-responsive-619.webp 619w" sizes="(max-width: 900px) calc(100vw - 28px), 420px" fetchPriority="high" alt="Stealth Agents team ready to help" width="619" height="402" />
             <TestimonialsRail />
           </div>
           <section className="sa-booking-calendar" aria-labelledby="booking-calendar-title">
