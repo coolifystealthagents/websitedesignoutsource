@@ -1,0 +1,29 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/outsourcing-web-development-projects-before.md",
+  "before_sha256": "8eaadd7bc7de66f51664cfe1b51367fdbc2aecb02bb7a438e7607c19f328005c",
+  "audit_path": "publishing/humanizer/outsourcing-web-development-projects-audit.md",
+  "final_sha256": "fa2c2a61b5d0d379089fdb27dde794bb0b1f7a539a9e8df0751623dda9917e84",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "outsourcing web development projects",
+    "Why outsource web development projects?",
+    "Choosing the right technology stack for outsourcing",
+    "Benefits of .NET development outsourcing",
+    "Strategies to scale development projects quickly",
+    "Ensuring quality and timely delivery",
+    "Frequently asked questions",
+    "What makes .NET a preferred choice for outsourcing?",
+    "How to manage fast scaling?",
+    "Further reading",
+    "Related Articles"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
